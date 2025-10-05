@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GPT Publication Trends Analysis</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.plot.ly/plotly-2.27.0.min.js"></script>
+</head>
+<body>
+  <header>
+    <h1>General Purpose Technology Publication Trends</h1>
+    <p>Analyzing historical publication patterns using Google Ngrams data</p>
+  </header>
+
+  <div class="container">
+    <div class="content">
+      <!-- Sidebar with controls -->
+      <aside class="sidebar">
+        <h2>Select Technologies</h2>
+
+        <div class="info-box">
+          <strong>Hypothesis:</strong> Publication frequency increases before technology takeoff. Dashed lines mark historical takeoff dates.
+        </div>
+
+        <div class="year-range-control">
+          <label for="year-range"><strong>Year Range:</strong></label>
+          <div class="range-inputs">
+            <input type="number" id="start-year" min="1500" max="2020" value="1500" step="10">
+            <span>to</span>
+            <input type="number" id="end-year" min="1500" max="2020" value="2020" step="10">
+          </div>
+          <div class="slider-container">
+            <input type="range" id="start-year-slider" min="1500" max="2020" value="1500" step="10" class="range-slider">
+            <input type="range" id="end-year-slider" min="1500" max="2020" value="2020" step="10" class="range-slider">
+          </div>
+          <div class="slider-labels">
+            <span id="slider-start-label">1500</span>
+            <span id="slider-end-label">2020</span>
+          </div>
+          <button id="reset-range" class="btn-secondary btn-small">Reset</button>
+        </div>
+
+        <div class="controls">
+          <button id="select-all" class="btn-primary">Select All</button>
+          <button id="clear-all" class="btn-secondary">Clear All</button>
+        </div>
+
+        <div id="gpt-selectors" class="gpt-selectors">
+          <!-- GPT checkboxes will be rendered here by JavaScript -->
+        </div>
+
+        <button id="export-csv" class="btn-export btn-primary">Export Data (CSV)</button>
+      </aside>
+
+      <!-- Main chart area -->
+      <main class="chart-container">
+        <div id="loading">
+          <div class="spinner"></div>
+          <p>Loading data...</p>
+        </div>
+        <h3 class="chart-title">Linear Scale</h3>
+        <div id="chart-linear"></div>
+        <h3 class="chart-title">Logarithmic Scale</h3>
+        <div id="chart-log"></div>
+      </main>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="gpt-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
